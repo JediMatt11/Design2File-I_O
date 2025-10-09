@@ -1,16 +1,26 @@
-public class Album extends MediaItem
+import java.io.Serializable;
+/**
+ * Child class of MediaItem representing an Album
+ * has artist, year, and trackCount attributes
+ * summary method overrides the MediaItem method, and returns comma seperated values of album information
+ */
+public class Album extends MediaItem implements Serializable
 {
     private String artist;
     private int year;
     private int trackCount;
-    public Album(String initTitle, String initArtist, int initYear, int initTrackCount)
+    public Album(int initId, String initTitle, String initArtist, int initYear, int initTrackCount)
     {
-        super(initTitle);
+        super(initId, initTitle);
         artist = initArtist;
         year = initYear;
         trackCount = initTrackCount;
     }
 
+    /**
+     *defines a string representing an album and returns it
+     * @return album information in csv format
+     */
     @Override
     public String summary()
     {

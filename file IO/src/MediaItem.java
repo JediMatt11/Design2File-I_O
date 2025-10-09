@@ -1,23 +1,30 @@
+/**
+ *Base MediaItem class that includes the base summary abstract method and getters/setters
+ */
 public abstract class MediaItem {
-    private static int id = 0;
+    private int id;
     private String title;
 
-    public MediaItem(String initTitle)
+    public MediaItem(int initId, String initTitle)
     {
-        id++;
+        id = initId;
         title = initTitle;
     }
 
-    public String summary()
-    {
-        return "";
-    }
+    public abstract String summary();
 
     public int getId()
     {
         return id;
     }
 
+    public void setId(int newId)
+    {
+        if (newId > 0)
+        {
+            id = newId;
+        }
+    }
     public String getTitle()
     {
         return title;

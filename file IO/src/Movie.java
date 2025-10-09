@@ -1,16 +1,26 @@
-public class Movie extends MediaItem
+import java.io.Serializable;
+/**
+ * Child class of MediaItem representing a movie
+ * has director, year, and runtimeMinutes attributes
+ * summary method overrides the MediaItem method, and returns comma seperated values of movie information
+ */
+public class Movie extends MediaItem implements Serializable
 {
     private String director;
     private int year;
     private int runtimeMinutes;
-    public Movie(String initTitle, String initDirector, int initYear, int initRuntimeMinutes)
+    public Movie(int initId, String initTitle, String initDirector, int initYear, int initRuntimeMinutes)
     {
-        super(initTitle);
+        super(initId, initTitle);
         director = initDirector;
         year = initYear;
         runtimeMinutes = initRuntimeMinutes;
     }
 
+    /**
+     *defines a string representing a movie and returns it
+     * @return movie information in csv format
+     */
     @Override
     public String summary()
     {
